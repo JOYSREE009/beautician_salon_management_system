@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Appointments</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+        }
+
+        .card {
+            background: #0d0d0d;
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.08);
+        }
+
+        h3 {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #111;
+            color: #ffd700 !important;
+            padding: 10px;
+            border: 1px solid #333;
+        }
+
+        td {
+            background: #1a1a1a;
+            padding: 10px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        tr:hover td {
+            background: #222;
+        }
+
+        /* 🔥 FORCE ALL TABLE TEXT GOLD */
+        table td,
+        table th,
+        table td * {
+            color: #ffd700 !important;
+        }
+
+        /* Payment styles */
+        .paid {
+            color: #00ff88 !important;
+            font-weight: bold;
+        }
+
+        .not-paid {
+            color: #ff4b2b !important;
+            font-weight: bold;
+        }
+
+        .pending-payment {
+            color: #ffc107 !important;
+            font-weight: bold;
+        }
+
+        /* Button */
+        .btn-pay {
+            background: transparent;
+            border: 1px solid #ffd700;
+            border-radius: 20px;
+            padding: 6px 12px;
+            color: #ffd700 !important;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-pay:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700 !important;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+
+        td[colspan] {
+            color: #aaa !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+<div class="card">
+
+<h3 class="text-center mb-4">📅 My Appointments</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Service</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Payment</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for appointment in appointments %}
+<tr>
+
+<td>{{ appointment.service }}</td>
+<td>{{ appointment.date }}</td>
+<td>{{ appointment.time }}</td>
+<td>{{ appointment.status }}</td>
+
+<td>
+{% if appointment.payment %}
+    {% if appointment.payment.payment_status == "completed" %}
+        <span class="paid">Paid</span>
+    {% elif appointment.payment.payment_status == "pending" %}
+        <span class="pending-payment">Pending</span>
+    {% else %}
+        <span class="not-paid">Failed</span>
+    {% endif %}
+{% else %}
+    <span class="not-paid">Not Paid</span>
+{% endif %}
+</td>
+
+<td>
+{% if appointment.status == "Confirmed" and appointment.payment.payment_status != "completed" %}
+    <a href="{% url 'create_payment' appointment.id %}" class="btn btn-pay btn-sm">
+        Pay Now
+    </a>
+{% else %}
+    -
+{% endif %}
+</td>
+
+</tr>
+
+{% empty %}
+<tr>
+<td colspan="6">No appointments found.</td>
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</body>
+</html>

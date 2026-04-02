@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Services</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+         body {
+            background: #0f0f0f;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        h2 {
+            color: #ffffff;
+        }
+
+        .service-card {
+            border-radius: 15px;
+            transition: 0.3s;
+            background: #1c1c1c;
+            border: none;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 150px; /* smaller image */
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #00ffae;
+        }
+
+        .book-btn {
+            border-radius: 20px;
+            padding: 6px 15px;
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            border: none;
+            font-size: 14px;
+        }
+
+        .rating i {
+            color: gold;
+            font-size: 14px;
+        }
+
+        .service-card h6 {
+        color: #ffffff;
+        }
+
+    </style>
+   
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 fw-bold">✨ Our Services</h2>
+
+    <div class="row">
+        {% for service in services %}
+        <div class="col-md-3 mb-4">  <!-- ✅ 4 in one row -->
+
+            <div class="card service-card">
+
+                {% if service.Image %}
+                    <img src="{{ service.Image.url }}" class="service-img">
+                {% endif %}
+
+                <div class="card-body text-center p-3">
+
+                    <h6 class="mb-1 text-white">{{ service.ServiceName }}</h6>
+
+                    <!-- ⭐ Ratings (static for now) -->
+                    <div class="rating mb-2">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                    </div>
+
+                    <p class="price mb-2">₹ {{ service.Price }}</p>
+
+                    <a href="{% url 'create_appointment' %}?service_id={{ service.id }}"
+                       class="btn btn-primary book-btn">
+                        Book
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

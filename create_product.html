@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Product - Grace & Glow</title>
+    <style>
+        body {
+    background:black;
+    color:white;
+}
+
+.wrapper {
+    display:flex;
+    gap:60px;
+}
+
+input, textarea {
+    background:#0d0d0d;
+    border:1px solid #d4af37;
+    color:white;
+}
+
+button {
+    background:linear-gradient(45deg,#b78727,#d4af37);
+    color:black;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT: Preview -->
+    <div class="left-section">
+        <div class="preview-box">
+            <img id="preview">
+        </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div style="flex:1;">
+      
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Product</button>
+        </form>
+    </div>
+</div>
+
+
+<script>
+    const imgField = document.querySelector("input[type='file']");
+    const preview = document.getElementById("preview");
+
+    imgField?.addEventListener("change", () => {
+        const file = imgField.files[0];
+        if (file){
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        }
+    });
+</script>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Product</title>
+    <style>
+        body {
+        background:black;
+        color:white;
+    }
+
+    .card {
+        border:2px solid #d4af37;
+    }
+
+    input {
+        background:black;
+        border:1px solid #d4af37;
+        color:white;
+    }
+
+    button {
+        background:linear-gradient(45deg,#b88727,#d4af37);
+    }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <a href="{% url 'product_list' %}" class="back-btn">← Back</a>
+
+    <h1>Update Product</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Product Name</label>
+        {{ form.ProductName }}
+
+        <label>Price</label>
+        {{ form.Price }}
+
+        <label>Expiry Date</label>
+        {{ form.ExpiryDate }}
+
+        <label>Category</label>
+        {{ form.Category }}
+
+        <button type="submit">Update Product</button>
+    </form>
+</div>
+
+
+</body>
+</html>

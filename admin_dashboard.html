@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Grace & Glow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #000;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid gold;
+        }
+
+        .header h1 {
+            color: gold;
+            margin: 0;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: #1c1c1c;
+            border: 1px solid gold;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card a {
+            color: gold;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Admin Dashboard</h1>
+    <p>Grace & Glow Salon</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <a href="{% url 'admin_appointment_list' %}">📅 Manage Appointments</a>
+    </div>
+
+    <div class="card">
+        <a href="{% url 'admin_service_list' %}">💇 Manage Services</a>
+    </div>
+
+    <div class="card">
+        <a href="{% url 'beautician_list' %}">💄 Manage Beauticians</a>
+    </div>
+
+    <div class="card">
+        <a href="{% url 'customer_list' %}">👥 Manage Customers</a>
+    </div>
+
+    <div class="card">
+        <a href="{% url 'payment_list' %}">💳 View Payments</a>
+    </div>
+
+    <div class="card">
+        <a href="{% url 'logout' %}">🚪 Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>

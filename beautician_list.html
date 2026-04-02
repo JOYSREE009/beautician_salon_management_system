@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Beauticians</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            font-family: 'Segoe UI', sans-serif;
+            color: #ffd700;
+        }
+
+        /* REMOVE ALL WHITE BACKGROUND */
+        .card,
+        .card-body,
+        .table,
+        .table-responsive {
+            background-color: #0d0d0d !important;
+            color: #ffd700 !important;
+        }
+
+        .card {
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .card-header {
+            background-color: #111 !important;
+            color: #ffd700 !important;
+            border-bottom: 1px solid #333;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+        }
+
+        th {
+            background-color: #111 !important;
+            color: #ffd700 !important;
+            border: 1px solid #333 !important;
+        }
+
+        td {
+            background-color: #1a1a1a !important;
+            color: #ffd700 !important;
+            border: 1px solid #333 !important;
+            text-align: center;
+        }
+
+        tr:hover td {
+            background-color: #222 !important;
+        }
+
+        /* FIX BOOTSTRAP TEXT OVERRIDE */
+        td *, th * {
+            color: #ffd700 !important;
+        }
+
+        /* BUTTONS */
+        .btn-success {
+            background: transparent !important;
+            border: 1px solid #ffd700 !important;
+            color: #ffd700 !important;
+            border-radius: 20px;
+        }
+
+        .btn-success:hover {
+            background: #ffd700 !important;
+            color: #000 !important;
+        }
+
+        .btn-warning {
+            background: #ffd700 !important;
+            color: #000 !important;
+            border-radius: 20px;
+            border: none;
+        }
+
+        .btn-danger {
+            background: #ff4b2b !important;
+            border-radius: 20px;
+            border: none;
+        }
+
+        /* BADGES */
+        .bg-success {
+            background: green !important;
+        }
+
+        .bg-danger {
+            background: red !important;
+        }
+
+        /* LINKS */
+        a {
+            color: #ffd700 !important;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <div class="card">
+
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4>💇‍♀️ Manage Beauticians</h4>
+            <a href="{% url 'create_beautician' %}" class="btn btn-success btn-sm">
+                + Add Beautician
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <a href="{% url 'beautician_list' %}" class="me-3">
+                    Total: {{ total }}
+                </a>
+
+                <a href="?status=working" class="me-3">
+                    Working: {{ working }}
+                </a>
+
+                <a href="?status=not_working">
+                    Not Working: {{ not_working }}
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Phone</th>
+                            <th>Specialization</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for beautician in beauticians %}
+                        <tr>
+                            <td>{{ beautician.user }}</td>
+                            <td>{{ beautician.contact_number }}</td>
+                            <td>{{ beautician.specialization }}</td>
+
+                            <td>
+                                {% if beautician.is_active %}
+                                    <span class="badge bg-success">Working</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Not Working</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'update_beautician' beautician.id %}" class="btn btn-warning btn-sm">Edit</a>
+                                <a href="{% url 'delete_beautician' beautician.id %}" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">No beauticians found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

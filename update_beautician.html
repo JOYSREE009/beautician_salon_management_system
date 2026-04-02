@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Beautician | Grace & Glow Salon</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #000000, #1a1a1a);
+        font-family: 'Segoe UI', sans-serif;
+        color: #ffd700;
+    }
+
+    /* HEADER */
+    .header {
+        text-align: center;
+        padding: 20px;
+        color: #ffd700;
+    }
+
+    /* CONTAINER */
+    .container-box {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    /* CARD */
+    .card,
+    .card-body {
+        background: #0d0d0d !important;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .card-header {
+        background: #111 !important;
+        color: #ffd700 !important;
+        font-size: 18px;
+        font-weight: 600;
+        border-bottom: 1px solid #333;
+    }
+
+    /* LABEL */
+    label {
+        color: #ffd700;
+        margin-bottom: 5px;
+    }
+
+    /* 🔥 INPUT FIX (IMPORTANT) */
+    .form-control,
+    .form-select {
+        background-color: #1a1a1a !important;
+        color: #ffd700 !important;
+        border: 1px solid #333 !important;
+        border-radius: 10px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: #1a1a1a !important;
+        color: #ffd700 !important;
+        border-color: #ffd700 !important;
+        box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    }
+
+    /* CHECKBOX */
+    input[type="checkbox"] {
+        accent-color: #ffd700;
+        transform: scale(1.2);
+    }
+
+    /* STATUS TEXT */
+    .status-indicator {
+        font-weight: bold;
+    }
+
+    .status-working {
+        color: #00ff88;
+    }
+
+    .status-notworking {
+        color: #ff4b2b;
+    }
+
+    /* BUTTONS */
+    .btn-save {
+        background: transparent;
+        border: 1px solid #ffd700;
+        color: #ffd700;
+        border-radius: 20px;
+    }
+
+    .btn-save:hover {
+        background: #ffd700;
+        color: #000;
+    }
+
+    .btn-back {
+        background: #333;
+        color: #fff;
+        border-radius: 20px;
+    }
+
+    .btn-back:hover {
+        background: #555;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>Grace & Glow Salon</h1>
+<p>Admin Dashboard</p>
+</div>
+
+<div class="container-box">
+
+<div class="card">
+
+<div class="card-header">
+💇 Update Beautician
+</div>
+
+<div class="card-body p-4">
+
+<form method="POST" id="beauticianForm">
+
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label>User</label>
+{{ form.user }}
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Contact Number</label>
+{{ form.contact_number }}
+</div>
+
+<div class="col-md-12 mb-3">
+<label>Address</label>
+{{ form.address }}
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Experience (Years)</label>
+{{ form.experience }}
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Specialization</label>
+{{ form.specialization }}
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Status</label>
+{{ form.is_active }}
+<div class="mt-2 status-indicator" id="statusText"></div>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex justify-content-between">
+
+<button type="submit" class="btn btn-save px-4">
+💾 Update Beautician
+</button>
+
+<a href="{% url 'beautician_list' %}" class="btn btn-back px-4">
+⬅ Back
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("beauticianForm");
+const statusInput = document.querySelector("#id_is_active");
+const statusText = document.getElementById("statusText");
+
+function updateStatus(){
+    if(statusInput.checked){
+        statusText.innerHTML="🟢 Currently Working";
+        statusText.className="status-indicator status-working";
+    } else {
+        statusText.innerHTML="🔴 Currently Not Working";
+        statusText.className="status-indicator status-notworking";
+    }
+}
+
+if(statusInput){
+    updateStatus();
+    statusInput.addEventListener("change", updateStatus);
+}
+
+form.addEventListener("submit", function(e){
+    const phone = document.querySelector("#id_contact_number").value;
+
+    if(phone.length < 10){
+        alert("Phone number must be at least 10 digits.");
+        e.preventDefault();
+    }
+});
+
+</script>
+
+</body>
+</html>

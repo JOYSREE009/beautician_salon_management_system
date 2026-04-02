@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+        background:#fafafa;
+    }
+
+    .table-container {
+        background:#fff;
+        padding:25px;
+        border-radius:15px;
+    }
+
+    .btn-add {
+        background:#d4af37;
+        color:white;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h2>Product Inventory</h2>
+        <a href="{% url 'create_product' %}" class="btn-add">+ Add Product</a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input type="text" id="search" class="form-control" placeholder="Search product...">
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table class="table text-center align-middle" id="productTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Price (₹)</th>
+                    <th>Expiry Date</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ product.ProductName }}</td>
+                    <td><b>₹ {{ product.Price }}</b></td>
+                    <td>{{ product.ExpiryDate }}</td>
+                    <td><span class="badge">{{ product.Category }}</span></td>
+
+                    <td>
+                        <a href="{% url 'update_product' product.id %}" class="btn-edit">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_product' product.id %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete" onclick="return confirm('Delete this product?');">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-muted">No products available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+<script>
+    const searchInput = document.getElementById("search");
+    const rows = document.querySelectorAll("#productTable tbody tr");
+
+    searchInput.addEventListener("keyup", () => {
+        const filter = searchInput.value.toLowerCase();
+        rows.forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

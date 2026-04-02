@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Appointments</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: #FFD700;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #1a1a1a;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #222;
+            color: #FFD700;
+        }
+
+        tr:hover td {
+            background: #2a2a2a;
+        }
+
+        /* BUTTONS */
+        .confirm {
+            background: linear-gradient(45deg, #28a745, #2ecc71);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 15px;
+            text-decoration: none;
+        }
+
+        .cancel {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 15px;
+            text-decoration: none;
+        }
+
+        .complete {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 15px;
+            text-decoration: none;
+        }
+
+        /* PAYMENT */
+        .paid {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .not-paid {
+            color: #ff4b2b;
+            font-weight: bold;
+        }
+
+        .pending-payment {
+            color: #ffc107;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>All Appointments (Admin)</h1>
+
+<table>
+    <tr>
+        <th>Customer</th>
+        <th>Service</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Payment</th>
+        <th>Action</th>
+    </tr>
+
+    {% for app in appointments %}
+    <tr>
+
+        <td>{{ app.customer.Name }}</td>
+        <td>{{ app.service }}</td>
+        <td>{{ app.date }}</td>
+        <td>{{ app.time }}</td>
+        <td>{{ app.status }}</td>
+
+        <!-- PAYMENT -->
+        <td>
+            {% if app.status == "Cancelled" %}
+                -
+            {% elif app.payment %}
+                {% if app.payment.payment_status == "completed" %}
+                    <span class="paid">Paid</span>
+                {% elif app.payment.payment_status == "pending" %}
+                    <span class="pending-payment">Pending</span>
+                {% else %}
+                    <span class="not-paid">Failed</span>
+                {% endif %}
+            {% else %}
+                <span class="not-paid">Not Paid</span>
+            {% endif %}
+        </td>
+
+        <!-- ACTION -->
+        <td>
+            {% if app.status == "Pending" %}
+                <a class="confirm" href="{% url 'update_appointment_status' app.id 'confirm' %}">Confirm</a>
+                <a class="cancel" href="{% url 'update_appointment_status' app.id 'cancel' %}">Cancel</a>
+
+            {% elif app.status == "Confirmed" %}
+
+                {% if app.payment_exists and app.payment.payment_status == "completed" %}
+                    <a class="complete" href="{% url 'update_appointment_status' app.id 'complete' %}">Complete</a>
+
+                {% elif app.payment_exists and app.payment.payment_status == "pending" %}
+                    <span class="pending-payment">Waiting Payment</span>
+
+                {% else %}
+                    -
+                {% endif %}
+
+            {% else %}
+                -
+            {% endif %}
+        </td>
+
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="7">No appointments found.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
